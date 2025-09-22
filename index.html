@@ -59,7 +59,7 @@
         <div class="logo">MG</div>
         <div>
           <h1>Microgrid Renewable Monitoring</h1>
-          <p class="sub">SIH Project — live monitoring dashboard for microgrid | PV, Battery, Load, Grid</p>
+          <p class="sub"> Live monitoring dashboard for microgrid | PV, Battery, Load, Grid</p>
         </div>
       </div>
       <div class="controls">
@@ -80,7 +80,7 @@
         </div>
 
         <div class="kpi-row">
-          <div class="kpi">
+          <div class="kpi" >
             <div class="metric">
               <div class="value" id="pvPower">0 kW</div>
               <div class="label">PV Generation</div>
@@ -98,7 +98,27 @@
               <div class="label">Load</div>
             </div>
           </div>
+          <div class="kpi">
+        <div class="metric">
+          <div class="value" id="voltage">0 V</div>
+          <div class="label">Voltage</div>
         </div>
+      </div>
+      <div class="kpi">
+        <div class="metric">
+          <div class="value" id="current">0 A</div>
+          <div class="label">Current</div>
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="metric">
+          <div class="value" id="powerFactor">0.00</div>
+          <div class="label">Power Factor</div>
+        </div>
+      </div>
+    </div>
+        </div>
+        
 
         <div style="margin-top:16px" class="chart-wrap card">
           <canvas id="powerChart"></canvas>
@@ -149,7 +169,7 @@
     const telemetry = []
     for(let i=11;i>=0;i--){
       const t = new Date(Date.now() - i*5*60*1000)
-      telemetry.push({time:t.toISOString(), pv: (Math.random()*5+1).toFixed(2), batt: (Math.random()*60+20).toFixed(0), load:(Math.random()*4+0.5).toFixed(2), grid:(Math.random()*2-0.5).toFixed(2)})
+      telemetry.push({time:t.toISOString(), pv: (Math.random()*5+1).toFixed(2), batt: (Math.random()*60+20).toFixed(0), load:(Math.random()*4+0.5).toFixed(2), grid:(Math.random()*2-0.5).toFixed(2), voltage: (Math.random()*40+210).toFixed(0),current: (Math.random()*8+1).toFixed(1),pf: (Math.random()*0.2+0.8).toFixed(2)})
     }
 
     // Fill KPI values
@@ -158,6 +178,9 @@
       document.getElementById('pvPower').innerText = last.pv + ' kW'
       document.getElementById('batterySOC').innerText = last.batt + ' %'
       document.getElementById('loadPower').innerText = last.load + ' kW'
+      document.getElementById('voltage').innerText = last.voltage + ' V'       // ✅
+      document.getElementById('current').innerText = last.current + ' A'       // ✅
+      document.getElementById('powerFactor').innerText = last.pf
       document.getElementById('lastUpdated').innerText = nowTime()
       document.getElementById('energyToday').innerText = (Math.random()*20+5).toFixed(2) + ' kWh'
       document.getElementById('invStatus').innerText = Math.random()>0.03? 'OK':'Fault'
@@ -205,7 +228,9 @@
     // Simulate incoming data every 8 seconds
     setInterval(()=>{
       const t = new Date().toISOString()
-      const newPoint = {time:t, pv:(Math.random()*5+1).toFixed(2), batt:(Math.random()*60+20).toFixed(0), load:(Math.random()*4+0.5).toFixed(2), grid:(Math.random()*2-0.5).toFixed(2)}
+      const newPoint = {time:t, pv:(Math.random()*5+1).toFixed(2), batt:(Math.random()*60+20).toFixed(0), load:(Math.random()*4+0.5).toFixed(2), grid:(Math.random()*2-0.5).toFixed(2), voltage: (Math.random()*40+210).toFixed(0),   // ✅
+    current: (Math.random()*8+1).toFixed(1),      // ✅
+    pf: (Math.random()*0.2+0.8).toFixed(2)}
       telemetry.push(newPoint)
       if(telemetry.length>36) telemetry.shift()
       refreshUI()
